@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benimle Çıkar Mısın?</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(255,0,0,0.2), rgba(139,0,0,0.6));
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        position: relative;
+        width: 350px;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    h1 {
+        font-size: 2em;
+        color: #ff0066;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    #yes {
+        background-color: #ff6699;
+        color: white;
+    }
+
+    #no {
+        background-color: #cccccc;
+        color: #333;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 1.1em;
+        color: #ff0066;
+        min-height: 24px;
+    }
+
+    /* Arka plandaki sabit kalpler (background) */
+    .bg-heart {
+        position: absolute;
+        color: red;
+        font-size: 20px;
+        opacity: 0.7;
+        animation: sway 3s ease-in-out infinite alternate;
+        user-select: none;
+    }
+
+    @keyframes sway {
+        0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+        50% { transform: translateY(-5px) translateX(5px) rotate(10deg); }
+        100% { transform: translateY(0px) translateX(-5px) rotate(-10deg); }
+    }
+
+    /* Kutucuk içindeki oklu kalpler */
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 3s ease-in-out infinite alternate;
+        user-select: none;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(-10deg); }
+        50% { transform: translateY(-15px) rotate(10deg); }
+        100% { transform: translateY(0px) rotate(-10deg); }
+    }
+</style>
+</head>
+<body>
+<div class="container" id="container">
+    <h1>Benimle Çıkar Mısın?</h1>
+    <div class="buttons">
+        <button id="yes">EVET</button>
+        <button id="no">HAYIR</button>
+    </div>
+    <div id="message"></div>
+</div>
+
+<script>
+const yesButton = document.getElementById("yes");
+const noButton = document.getElementById("no");
+const message = document.getElementById("message");
+const container = document.getElementById("container");
+
+// EVET tuşu mesajı gösterir
+yesButton.addEventListener("click", () => {
+    message.textContent = "Benimle çıktığın için mutluyum! 💘";
+});
+
+// HAYIR tuşuna basılınca EVET butonu büyür
+noButton.addEventListener("click", () => {
+    yesButton.style.transform = "scale(1.5)";
+    setTimeout(() => { yesButton.style.transform = "scale(1)"; }, 800);
+});
+
+// Arka planda sabit kalpler
+function createBgHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("bg-heart");
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+    heart.style.fontSize = 15 + Math.random() * 25 + "px";
+    heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+}
+for(let i = 0; i < 30; i++) { createBgHeart(); }
+
+// Kutucuk içinde oklu kalp oluştur
+function createHeartInContainer() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.textContent = "💘";
+    heart.style.left = Math.random() * (container.offsetWidth - 30) + "px";
+    heart.style.top = Math.random() * (container.offsetHeight - 30) + "px";
+    heart.style.fontSize = 15 + Math.random() * 20 + "px";
+    container.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 5000);
+}
+
+// Her 500ms kutucuk içinde oklu kalp
+setInterval(createHeartInContainer, 500);
+</script>
+</body>
+</html>
